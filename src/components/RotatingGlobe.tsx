@@ -28,7 +28,7 @@ const RotatingGlobe: React.FC = () => {
             id: "background",
             type: "background",
             paint: {
-              "background-color": "#ffffff"
+              "background-color": "#f9fafb" // gray-50
             }
           },
           // Oceans
@@ -38,7 +38,7 @@ const RotatingGlobe: React.FC = () => {
             "source-layer": "water",
             type: "fill",
             paint: {
-              "fill-color": "#111111" // darkgray
+              "fill-color": "#f3f4f6" // gray-100
             }
           },
           // Land
@@ -48,10 +48,22 @@ const RotatingGlobe: React.FC = () => {
             "source-layer": "land",
             type: "fill",
             paint: {
-              "fill-color": "#3BB273" // simple green
+              "fill-color": "#059669", // emerald-600
+              "fill-opacity": 0.15
             }
           },
-          // Country borders (optional subtle outline
+          // Country borders
+          {
+            id: "country-borders",
+            source: "vector-tiles",
+            "source-layer": "admin",
+            type: "line",
+            paint: {
+              "line-color": "#059669", // emerald-600
+              "line-width": 0.5,
+              "line-opacity": 0.2
+            }
+          },
         ]
       },
       center: [0, 20], // center on globe

@@ -141,29 +141,31 @@ const CityGreetings: React.FC = () => {
             }}
           >
             {/* Greeting Button positioned directly over city coordinate */}
-            <button 
-              className="pointer-events-auto px-6 py-3 text-black text-base font-bold rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-xl transform"
-              style={{
-                backgroundColor: `${city.color}90`, // Higher opacity for better visibility over globe
-                border: `2px solid ${city.color}`, 
-                boxShadow: `0 8px 25px ${city.color}50`,
-                minWidth: '160px',
-                whiteSpace: 'nowrap', // Prevent text wrapping
-                backdropFilter: 'blur(2px)', // Subtle blur effect for better readability
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = city.color; // Full color on hover
-                e.currentTarget.style.color = 'white';
-                e.currentTarget.style.transform = 'scale(1.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = `${city.color}90`;
-                e.currentTarget.style.color = 'black';
-                e.currentTarget.style.transform = 'scale(1)';
-              }}
-            >
-              {city.text}
-            </button>
+            <div className="flex flex-col items-center gap-2">
+              <button 
+                className="pointer-events-auto px-6 py-3 text-gray-900 text-base font-bold rounded-lg transition-all duration-300 hover:scale-110 hover:shadow-xl transform backdrop-blur-sm"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                  border: '2px solid rgba(5, 150, 105, 0.2)', // emerald-600
+                  boxShadow: '0 8px 25px rgba(5, 150, 105, 0.1)',
+                  minWidth: '160px',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 1)';
+                  e.currentTarget.style.transform = 'scale(1.1)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(5, 150, 105, 0.2)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(5, 150, 105, 0.1)';
+                }}
+              >
+                {city.text}
+              </button>
+              <span className="text-xs text-emerald-600 font-medium">Click to Learn</span>
+            </div>
           </div>
         );
       })}
